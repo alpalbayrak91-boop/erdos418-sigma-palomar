@@ -1,0 +1,23 @@
+# Positive Lower Density of Untouchable Numbers (Erdos Problem 418 Sigma Variant, Lean 4 Formalization)
+
+> Machine-checked Lean 4 + Mathlib proof of `Erdos418.erdos_418.variants.sigma` from `google-deepmind/formal-conjectures` (commit `80b5e122847483703fb0590189ef3d101a9f1f76`): the set of untouchable numbers has strictly positive lower asymptotic density (`>= 1/2000`).
+
+## Scope and Honesty
+- Proved unconditionally (0 `sorry`, 0 `native_decide`, 1 standard kernel `decide` call for `Nat.Coprime 16 15`, standard axioms `[propext, Classical.choice, Quot.sound]` only): `0 < {n : ℕ | n.IsUntouchable}.lowerDensity`.
+- Proves the explicit lower bound `(1 : ℝ) / 2000 ≤ {n : ℕ | n.IsUntouchable}.lowerDensity` via the progression `m ≡ 216 (mod 240)` and four disjoint finite odd-prime blocks.
+- Out of scope / NOT proved: sharper numerical bounds (such as Chen and Zhao 2011 `>= 0.06`), open noncototient variants `erdos_418.variants.odd_noncototient` and `erdos_418.variants.density`, and the Browkin-Schinzel noncototient family `erdos_418.variants.soln` (in `erdos418-soln-palomar`).
+
+## Core Files
+- `Challenge.lean`: Verbatim target theorem statement and helper definitions (`Set.partialDensity`, `Set.lowerDensity`, `Nat.IsUntouchable`) from `google-deepmind/formal-conjectures`.
+- `Erdos418Sigma/UntouchableDensity.lean`: Full unconditional Lean 4 + Mathlib proof (`1,155` lines).
+- `Erdos418Sigma.lean` & `Solution.lean`: Module system root entrypoints exporting `Erdos418.erdos_418.variants.sigma`.
+- `comparator.json`: Palomar comparator specification (`challenge_module: Challenge`, `solution_module: Solution`, permitted axioms `propext`, `Quot.sound`, `Classical.choice`).
+- `formalization.yaml`: Palomar v0.4 metadata (`license: Apache-2.0`, `sorry_count: 0`).
+- `scripts/check-lean-sources.py` & `scripts/verify-comparator.sh`: Source hygiene and 3-kernel (`Lean default`, `nanoda`, `con-ron`) comparator verification scripts.
+
+## Primary References
+- Erdős, P. (1973). Über die Zahlen der Form `σ(n) - n` und `n - φ(n)`. Elemente der Mathematik, 28, 83-86. https://eudml.org/doc/141108
+- Google DeepMind Formal Conjectures: https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/418.lean
+
+## Author
+- Alp Albayrak (ORCID: https://orcid.org/0009-0008-9737-4477)

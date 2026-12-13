@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it using the metadata below."
+type: software
+title: "Lean 4 Formalization of Positive Lower Density of Untouchable Numbers (Erdos Problem 418 Sigma Variant)"
+version: "1.0.0"
+date-released: "2026-12-13"
+license: "Apache-2.0"
+authors:
+  - family-names: "Albayrak"
+    given-names: "Alp"
+    orcid: "https://orcid.org/0009-0008-9737-4477"
+abstract: >-
+  Machine-verified Lean 4 + Mathlib proof of Erdos418.erdos_418.variants.sigma
+  matching google-deepmind/formal-conjectures commit 80b5e122847483703fb0590189ef3d101a9f1f76.
+  Proves Erdos's 1973 theorem that the set of untouchable numbers has strictly
+  positive lower asymptotic density (with explicit bound >= 1/2000), relying
+  only on standard Lean axioms (propext, Classical.choice, Quot.sound) with
+  zero native_decide.
+keywords:
+  - lean4
+  - mathlib
+  - number-theory
+  - untouchable-numbers
+  - aliquot-sum
+  - erdos-problems
+  - formal-conjectures
+references:
+  - type: article
+    title: "Uber die Zahlen der Form sigma(n) - n und n - phi(n)"
+    authors:
+      - family-names: "Erdos"
+        given-names: "Paul"
+    journal: "Elemente der Mathematik"
+    volume: 28
+    start: 83
+    end: 86
+    year: 1973
+    url: "https://eudml.org/doc/141108"

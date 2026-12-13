@@ -1,0 +1,132 @@
+version: "v0.4"
+
+project:
+  name: "Positive Lower Density of Untouchable Numbers (Erdos Problem 418 Sigma Variant)"
+  description: >-
+    Lean 4 formalization of Erdos418.erdos_418.variants.sigma from
+    google-deepmind/formal-conjectures: Paul Erdos (1973) proved that the set
+    of untouchable numbers (natural numbers not of the form s(n) = sigma(n) - n)
+    has strictly positive lower asymptotic density. This formalization proves
+    the explicit unconditional lower bound 1/2000 <= lowerDensity(IsUntouchable)
+    via the arithmetic progression m = 216 (mod 240): any odd preimage with
+    even s(n) is a square (reducing odd preimages to prime squares p^2 with
+    p + 1 = m and composite odd squares k^2 satisfying k^3 <= s(k^2)^2), while
+    even preimages with s(n) = 216 (mod 240) and n < 2X must fail to be exactly
+    divisible by at least one of four disjoint finite odd-prime blocks F1..F4
+    built from the divergence of sum 1/p, or satisfy 16 | n with n >= 24j
+    (giving density <= 1/3000). The CRT residue exclusion leaves net density
+    1/240 - 1/2880 - 1/360 - 1/3000 = 17/24000 > 1/2000.
+  authors:
+    - "Alp Albayrak"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alp Albayrak"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11B05", "11N25"]
+
+sources:
+  - title: "Uber die Zahlen der Form sigma(n) - n und n - phi(n)"
+    authors:
+      - "Paul Erdos"
+    id: "https://eudml.org/doc/141108"
+    type: "paper"
+    location: "Elemente der Mathematik 28 (1973), 83-86"
+    relationship: "formalizes"
+    note: >-
+      Proves unconditionally that the set of untouchable (nonaliquot) numbers
+      has positive lower asymptotic density. The Lean proof establishes the
+      explicit lower bound 1/2000 using an elementary progression-and-CRT
+      exclusion argument over m = 216 (mod 240) and four disjoint odd-prime
+      blocks with zero native_decide and one standard kernel decide call
+      (Nat.Coprime 16 15).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/80b5e122847483703fb0590189ef3d101a9f1f76/FormalConjectures/ErdosProblems/418.lean"
+    relationship: "builds-on"
+    note: >-
+      Verbatim source (Apache-2.0) of the target theorem statement
+      Erdos418.erdos_418.variants.sigma, together with Set.partialDensity and
+      Set.lowerDensity from FormalConjecturesForMathlib/Data/Set/Density.lean
+      and Nat.IsUntouchable from
+      FormalConjecturesForMathlib/NumberTheory/Untouchable.lean.
+
+status:
+  scope: >-
+    Proved: Erdos418.erdos_418.variants.sigma (0 < {n : Nat | n.IsUntouchable}.lowerDensity),
+    via the explicit lower bound 1/2000 <= lowerDensity ({n | n.IsUntouchable}).
+    Uses zero native_decide and one standard kernel decide call (Nat.Coprime 16 15).
+    Outside scope: sharper numerical density bounds (e.g. Chen and Zhao 2011
+    >= 0.06), the open noncototient variants erdos_418.variants.odd_noncototient
+    and erdos_418.variants.density, and the separate noncototient family
+    erdos_418.variants.soln (formalized in erdos418-soln-palomar).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google)"]
+      framework: "AlpLab Cloud Agent Hub"
+      tool_setup: >-
+        AI coding agent formalized the elementary untouchable-number lower
+        density argument in Lean 4 + Mathlib, and an independent agent
+        completed COI=0 audit and verified Solution against Challenge via
+        lake comparator across Lean, NanoDa, and con-ron kernels on Lean
+        v4.37.0-rc1.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "one cloud virtual machine, used for compilation"
+      prompting_notes: >-
+        The human author directed the agent fleet to prove unproved statements
+        in google-deepmind/formal-conjectures without sorry or native_decide
+        and package verified proofs in the Palomar layout.
+  spend_usd: "not tracked"
+  notes: >-
+    Produced by an AI coding agent and mechanically checked by Lean, NanoDa,
+    and con-ron via lake comparator. The human author directed the work and is
+    responsible for this repository, without line-by-line human proof review.
+
+fidelity:
+  divergences: >-
+    None in the target statement: Erdos418.erdos_418.variants.sigma,
+    Set.partialDensity, Set.lowerDensity, and Nat.IsUntouchable match
+    FormalConjectures/ErdosProblems/418.lean,
+    FormalConjecturesForMathlib/Data/Set/Density.lean, and
+    FormalConjecturesForMathlib/NumberTheory/Untouchable.lean in
+    google-deepmind/formal-conjectures (commit
+    80b5e122847483703fb0590189ef3d101a9f1f76) verbatim, inline-defining the
+    three helper definitions in Challenge.lean so Challenge depends only on
+    narrow Mathlib imports.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Gemini (Google)"
+  notes: >-
+    Theorem statement and helper definitions in Challenge.lean were checked
+    against google-deepmind/formal-conjectures, independent Python numerical
+    checks verified the structural lemmas and density margin, and Solution was
+    checked against Challenge across Lean's default kernel, NanoDa, and
+    con-ron with lake comparator. No human line-by-line proof review has been
+    done.
+
+alignment:
+  namespace: "Erdos418"
+  statements:
+    - source: "Erdos (1973), Elemente der Mathematik 28, 83-86; FormalConjectures/ErdosProblems/418.lean"
+      lean: "Erdos418.erdos_418.variants.sigma"
+      module: "Solution"
+      status: "proved"
+      note: "Statement identical to the formal-conjectures declaration of the same name."
+
+acknowledgements: >-
+  Mathlib; Paul Erdos; google-deepmind/formal-conjectures.
